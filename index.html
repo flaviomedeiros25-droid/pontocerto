@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>PontoCerto</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 90%;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>⏱️ PontoCerto</h2>
+
+    <input type="text" id="nome" placeholder="Nome do Funcionário">
+
+    <label>Entrada:</label>
+    <input type="time" id="entrada">
+
+    <label>Saída:</label>
+    <input type="time" id="saida">
+
+    <button onclick="calcularHoras()">Calcular Horas</button>
+
+    <div class="resultado" id="resultado"></div>
+  </div>
+
+  <script>
+    function calcularHoras() {
+      const nome = document.getElementById("nome").value;
+      const entrada = document.getElementById("entrada").value;
+      const saida = document.getElementById("saida").value;
+
+      if (!nome || !entrada || !saida) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      const [h1, m1] = entrada.split(":").map(Number);
+      const [h2, m2] = saida.split(":").map(Number);
+
+      let minutosEntrada = h1 * 60 + m1;
+      let minutosSaida = h2 * 60 + m2;
+
+      let totalMinutos = minutosSaida - minutosEntrada;
+
+      if (totalMinutos < 0) {
+        totalMinutos += 24 * 60;
+      }
+
+      const horas = Math.floor(totalMinutos / 60);
+      const minutos = totalMinutos % 60;
+
+      document.getElementById("resultado").innerText =
+        nome + " trabalhou " + horas + "h e " + minutos + "min.";
+    }
+  </script>
+
+</body>
+</html>
